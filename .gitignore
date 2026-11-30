@@ -46,3 +46,6 @@ __pycache__/
 !packaging/windows/*.ico
 !packaging/macos/
 !packaging/macos/*.icns
+
+# Repository social-preview image: kept here locally, not tracked
+.github/git-icon.png
