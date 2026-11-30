@@ -160,15 +160,27 @@ def load_settings():
     return out
 
 
+def usable_screen_size():
+    """Largest window (width, height) that fits on the main screen, in the units the
+    Window constructor takes (points on macOS, pixels elsewhere). None if unknown."""
+    try:
+        scr = pyglet.display.get_display().get_default_screen()
+        if sys.platform == "darwin":
+            # visibleFrame excludes the menu bar and the Dock; leave room for the title bar
+            vf = scr._ns_screen.visibleFrame()
+            return int(vf.size.width), int(vf.size.height) - 30
+        return scr.width, scr.height - 60
+    except Exception:
+        return None
+
+
 class BlackBox(pyglet.window.Window):
     def __init__(self, nspheres=5, size=10, settings=None):
         settings = settings or dict(DEFAULT_SETTINGS)
         width, height = settings.get("width", W), settings.get("height", H)
-        try:                                   # don't open bigger than the screen
-            scr = pyglet.display.get_display().get_default_screen()
-            width, height = min(width, scr.width), min(height, scr.height - 60)
-        except Exception:
-            pass
+        usable = usable_screen_size()          # don't open bigger than the screen
+        if usable:
+            width, height = min(width, usable[0]), min(height, usable[1])
         super().__init__(max(MIN_W, width), max(MIN_H, height), "Black Box", resizable=True)
         self.set_minimum_size(MIN_W, MIN_H)
         self.g_bg = pyglet.graphics.Group(order=0)
@@ -489,8 +501,16 @@ class BlackBox(pyglet.window.Window):
                                    f"to clear the best time for the {what}.")
         self.dirty = True
 
+    def window_points(self):
+        """Window size in the units the Window constructor takes. On a Retina Mac,
+        self.width/height are framebuffer pixels (twice the size in points), so
+        saving them as-is would double the window at every launch."""
+        ratio = self.scale if sys.platform == "darwin" else 1.0
+        return int(self.width / ratio), int(self.height / ratio)
+
     def save_settings(self):
-        write_json(SETTINGS_FILE, {"width": int(self.width), "height": int(self.height),
+        width, height = self.window_points()
+        write_json(SETTINGS_FILE, {"width": width, "height": height,
                                    "size": self.cols, "spheres": self.n,
                                    "sound": self.sound_on})
 
