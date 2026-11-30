@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=CSD Black Box
+GenericName=Deduction Game
+Comment=Find the hidden spheres by shooting rays
+Exec=csd-blackbox
+Type=Application
+Terminal=false
+Icon=ca.csd.blackbox
+Categories=Game;LogicGame;
+Keywords=game;puzzle;deduction;blackbox;spheres;
+StartupWMClass=Black Box

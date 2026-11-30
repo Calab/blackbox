@@ -1,0 +1,10 @@
+Package: csd-blackbox
+Version: @VERSION@
+Section: games
+Priority: optional
+Architecture: amd64
+Maintainer: Steve Norton <public@csd.ca>
+Depends: libopenal1, libpulse0
+Description: Black Box deduction game
+ CSD Black Box is a deduction game. Hidden spheres sit on a grid; fire
+ rays from the border squares and work out where the spheres are.

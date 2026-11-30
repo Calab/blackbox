@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ca.csd.blackbox</id>
+
+  <name>CSD Black Box</name>
+  <summary>Find the hidden spheres by shooting rays</summary>
+
+  <developer id="ca.csd">
+    <name>CSD Games</name>
+  </developer>
+
+  <url type="homepage">https://github.com/Calab/blackbox/</url>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <description>
+    <p>
+      CSD Black Box is a deduction game. Hidden spheres sit on a grid; fire
+      rays from the border squares and work out where the spheres are from
+      where each ray comes out.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">ca.csd.blackbox.desktop</launchable>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="1.0.1" date="2026-11-30">
+      <description>
+        <p>Reorganized the project and release packaging, corrected the license information, and added a --version option.</p>
+      </description>
+    </release>
+    <release version="1.0.0" date="2026-10-08">
+      <description>
+        <p>Initial stable release of CSD Black Box.</p>
+      </description>
+    </release>
+  </releases>
+</component>
