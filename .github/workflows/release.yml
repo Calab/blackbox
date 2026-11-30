@@ -8,6 +8,7 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:                # manual test run: builds everything, makes no release
 
 jobs:
   build:
@@ -38,6 +39,7 @@ jobs:
           python -m pip install ".[dev]"
 
       - name: Check the tag matches the version in the code
+        if: github.ref_type == 'tag'
         run: |
           python packaging/version.py check
           test "$GITHUB_REF_NAME" = "$(python packaging/version.py tag)" || {
@@ -92,6 +94,7 @@ jobs:
   release:
     name: Create draft release
     needs: build                    # only runs if every build succeeded
+    if: github.ref_type == 'tag'    # manual test runs stop after the builds
     runs-on: ubuntu-24.04
     permissions:
       contents: write               # needed to create a release
