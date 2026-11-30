@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csd-blackbox"
+dynamic = ["version"]
+description = "Black Box: find the hidden spheres by shooting rays into a grid"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.11, <3.14"
+dependencies = [
+    "pyglet>=2.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pyinstaller>=6.0",
+]
+
+[project.scripts]
+csd-blackbox = "csd_blackbox.__main__:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "csd_blackbox.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+csd_blackbox = ["assets/**/*"]

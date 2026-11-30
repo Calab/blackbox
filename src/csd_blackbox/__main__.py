@@ -37,11 +37,11 @@ Best times and settings (window size, grid size, spheres, sound on/off) are save
 ~/.config/blackbox and restored the next time the game starts. Works on Linux and Windows
 (on Windows "~" is your user folder, e.g. C:\\Users\\you).
 
-Pictures and sounds are loaded from a "resources" folder next to this script (or
+Pictures and sounds are loaded from an "assets" folder next to this script (or
 in the current directory). Anything that is missing is skipped: the game falls
 back to simple drawn shapes and silence.
 
-Usage: python blackbox.py [spheres] [size]      (optional; overrides the saved values)
+Usage: python -m csd_blackbox [--version] [spheres] [size]   (optional; overrides the saved values)
 """
 import json
 import os
@@ -52,6 +52,8 @@ import time
 import pyglet
 from pyglet import shapes, sprite
 from pyglet.window import key, mouse
+
+from csd_blackbox import __version__
 
 W, H = 760, 880             # default window size (the window is resizable)
 MIN_W, MIN_H = 720, 620     # smallest allowed window
@@ -212,13 +214,15 @@ class BlackBox(pyglet.window.Window):
     # ------------------------------------------------------------------ setup
     # ---------------------------------------------------------------- assets
     def load_assets(self):
+        # Next to this file (also true inside a PyInstaller bundle, where the
+        # package sits under sys._MEIPASS), then in the current directory.
         here = os.path.dirname(os.path.abspath(__file__))
-        self.res_dir = next((d for d in (os.path.join(here, "resources"),
-                                         os.path.join(os.getcwd(), "resources"))
+        self.res_dir = next((d for d in (os.path.join(here, "assets"),
+                                         os.path.join(os.getcwd(), "assets"))
                              if os.path.isdir(d)), None)
         self.img, self.sounds = {}, {}
         if not self.res_dir:
-            print("Black Box: no 'resources' folder found - using drawn shapes and no sound.")
+            print("Black Box: no 'assets' folder found - using drawn shapes and no sound.")
             return
 
         # index the folder by lower-case file name without extension
@@ -1113,10 +1117,17 @@ class BlackBox(pyglet.window.Window):
         self.help2_label.draw()
 
 
-if __name__ == "__main__":
+def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("--version", "-V"):
+        print(f"csd-blackbox {__version__}")
+        return
     settings = load_settings()
     nums = [int(a) for a in sys.argv[1:3] if a.isdigit()]
     n = nums[0] if len(nums) > 0 else settings["spheres"]
     size = nums[1] if len(nums) > 1 else settings["size"]
     BlackBox(n, size, settings)
     pyglet.app.run()
+
+
+if __name__ == "__main__":
+    main()
