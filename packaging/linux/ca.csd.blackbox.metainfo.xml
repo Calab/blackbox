@@ -27,6 +27,11 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="1.0.4" date="2026-11-30">
+      <description>
+        <p>Settings and saved data now live in the usual per-user folder on each system, and existing settings are copied over automatically.</p>
+      </description>
+    </release>
     <release version="1.0.3" date="2026-11-30">
       <description>
         <p>Added a Windows installer and macOS disk images, an Installation section in the README, and fixed a window that opened too large on Macs with Retina displays.</p>
