@@ -3,7 +3,7 @@ title: CSD Black Box
 base: core24
 adopt-info: binary   # the version is set from the package in the part below
 license: GPL-3.0-or-later
-contact: public@csd.ca
+contact: snapcraft@csd.ca
 website: https://github.com/Calab/blackbox
 summary: Find the hidden spheres by shooting rays
 description: |
