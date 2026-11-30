@@ -48,6 +48,11 @@ jobs:
       - name: Build with PyInstaller
         run: python -m PyInstaller --clean --noconfirm packaging/pyinstaller/csd-blackbox.spec
 
+      - name: Build the snap (Linux only)
+        if: runner.os == 'Linux'
+        id: snap
+        uses: snapcore/action-build@v1   # packs snap/snapcraft.yaml around dist/
+
       - name: Package the result
         run: |
           VERSION="$(python packaging/version.py)"
@@ -57,6 +62,7 @@ jobs:
               cp dist/csd-blackbox "out/csd-blackbox-$VERSION-${{ matrix.label }}"
               bash packaging/linux/deb/build-deb.sh
               cp packaging/linux/deb/build/*.deb out/
+              cp "${{ steps.snap.outputs.snap }}" out/
               ;;
             Windows)
               cp dist/csd-blackbox.exe "out/csd-blackbox-$VERSION-${{ matrix.label }}.exe"
