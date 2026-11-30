@@ -34,8 +34,9 @@ Controls
 Lower times are better. A wrong submission adds a 30 second penalty.
 
 Best times and settings (window size, grid size, spheres, sound on/off) are saved in
-~/.config/blackbox and restored the next time the game starts. Works on Linux and Windows
-(on Windows "~" is your user folder, e.g. C:\\Users\\you).
+the csd-blackbox settings folder and restored the next time the game starts:
+Linux ~/.config/csd-blackbox, macOS ~/Library/Application Support/csd-blackbox,
+Windows %APPDATA%\\csd-blackbox. Files from the old ~/.config/blackbox folder are copied over once.
 
 Pictures and sounds are loaded from an "assets" folder next to this script (or
 in the current directory). Anything that is missing is skipped: the game falls
@@ -46,6 +47,7 @@ Usage: python -m csd_blackbox [--version] [spheres] [size]   (optional; override
 import json
 import os
 import random
+import shutil
 import sys
 import time
 
@@ -73,7 +75,23 @@ PENALTY = 30.0              # seconds added per wrong submission
 ANIM_IN, ANIM_HIDE, ANIM_OUT = 0.28, 0.40, 0.28   # shot animation phases (seconds)
 ANIM_TOTAL = ANIM_IN + ANIM_HIDE + ANIM_OUT
 EFFECT_TIME = 0.4           # length of the pop effect when a result lands
-CONFIG_DIR = os.path.join(os.path.expanduser("~"), ".config", "blackbox")
+APP_NAME = "csd-blackbox"
+
+
+def config_dir(app_name=APP_NAME):
+    """The usual per-user settings folder for this system."""
+    home = os.path.expanduser("~")
+    if sys.platform.startswith("win"):
+        base = os.environ.get("APPDATA") or home
+    elif sys.platform == "darwin":
+        base = os.path.join(home, "Library", "Application Support")
+    else:
+        base = os.environ.get("XDG_CONFIG_HOME") or os.path.join(home, ".config")
+    return os.path.join(base, app_name)
+
+
+CONFIG_DIR = config_dir()
+OLD_CONFIG_DIR = os.path.join(os.path.expanduser("~"), ".config", "blackbox")   # older versions
 SCORE_FILE = os.path.join(CONFIG_DIR, "scores.json")
 SETTINGS_FILE = os.path.join(CONFIG_DIR, "settings.json")
 LEGACY_SCORE_FILE = os.path.join(os.path.expanduser("~"), ".blackbox_scores.json")
@@ -127,7 +145,21 @@ def write_json(path, data):
         pass
 
 
+def migrate_old_config():
+    """Copy the scores and settings from the old folder the first time the new one is
+    used. The old files are left in place."""
+    for name in ("scores.json", "settings.json"):
+        old, new = os.path.join(OLD_CONFIG_DIR, name), os.path.join(CONFIG_DIR, name)
+        if os.path.isfile(old) and not os.path.exists(new) and old != new:
+            try:
+                os.makedirs(CONFIG_DIR, exist_ok=True)
+                shutil.copy2(old, new)
+            except OSError:
+                pass
+
+
 def load_scores():
+    migrate_old_config()
     scores = read_json(SCORE_FILE)
     migrated = False
     if scores is None:                         # first run of this version: pick up old scores
@@ -148,6 +180,7 @@ def save_scores(scores):
 
 
 def load_settings():
+    migrate_old_config()
     data = read_json(SETTINGS_FILE) or {}
     out = dict(DEFAULT_SETTINGS)
     for name, lo, hi in (("width", MIN_W, 20000), ("height", MIN_H, 20000),
