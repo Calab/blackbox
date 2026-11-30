@@ -66,10 +66,20 @@ jobs:
               ;;
             Windows)
               cp dist/csd-blackbox.exe "out/csd-blackbox-$VERSION-${{ matrix.label }}.exe"
+              # Installer (Inno Setup); skip the install if the runner image already has it
+              ISCC="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
+              [ -x "$ISCC" ] || choco install innosetup -y --no-progress
+              MSYS2_ARG_CONV_EXCL="*" "$ISCC" "/DAppVersion=$VERSION" \
+                "/DSourceExe=$(cygpath -w "$PWD/dist/csd-blackbox.exe")" \
+                "/O$(cygpath -w "$PWD/out")" packaging/windows/csd-blackbox.iss
               ;;
             macOS)
-              ditto -c -k --keepParent "dist/CSD Black Box.app" \
-                "out/csd-blackbox-$VERSION-${{ matrix.label }}.zip"
+              # Disk image: the app plus an Applications shortcut to drag it onto
+              mkdir dmg-staging
+              ditto "dist/CSD Black Box.app" "dmg-staging/CSD Black Box.app"
+              ln -s /Applications dmg-staging/Applications
+              hdiutil create -volname "CSD Black Box" -srcfolder dmg-staging \
+                -ov -format UDZO "out/csd-blackbox-$VERSION-${{ matrix.label }}.dmg"
               ;;
           esac
           ls -l out
