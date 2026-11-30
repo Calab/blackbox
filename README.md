@@ -2,9 +2,25 @@ This is a game that was created using Claude AI.
 
 Shoot rays into a grid and try to guess where the spheres are based on the rays bounce.
 
-You will find pre-built binary files for Linux, Windows (installer and portable .exe) and macOS (.dmg) on the Releases page.
+## Installation
 
-Run from source (Python 3.11 to 3.13):
+Download the file for your system from the Releases page.
+
+**Windows:** run `csd-blackbox-<version>-windows-x86_64-setup.exe`. It installs for your user account by default and adds a
+Start Menu entry. If you prefer not to install, `csd-blackbox-<version>-windows-x86_64.exe` is a portable copy you can run from anywhere.
+The downloads are not yet code-signed, so Windows SmartScreen may say "Windows protected your PC". Choose "More info", then "Run anyway".
+
+**macOS:** download the `.dmg` that matches your Mac (`apple-silicon` for M1 and later, `intel` for older Macs), open it and drag
+CSD Black Box to Applications. The app is not yet signed or notarized, so the first time, right-click (or Control-click) the app
+and choose Open, then confirm. You may need to do this from Applications rather than from inside the disk image.
+
+**Linux:** install the `.deb` with `sudo apt install ./csd-blackbox_<version>_amd64.deb`, or the `.snap` with
+`sudo snap install --dangerous csd-blackbox_<version>_amd64.snap`. There is also a single-file `csd-blackbox-<version>-linux-x86_64`
+binary: make it executable with `chmod +x` and run it.
+
+## Run from source
+
+Requires Python 3.11 to 3.13:
 
     pip install .
     csd-blackbox            # or: python -m csd_blackbox
