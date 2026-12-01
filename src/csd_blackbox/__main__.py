@@ -82,7 +82,7 @@ EFFECT_TIME = 0.4           # length of the pop effect when a result lands
 APP_NAME = "csd-blackbox"
 RELEASES_URL = "https://github.com/Calab/blackbox/releases"
 SNAP_STORE_URL = "https://snapcraft.io/csd-blackbox"
-GLOBE_SIZE = 26             # size of the globe button (bottom left)
+GLOBE_SIZE = 28             # size of the globe button (bottom left)
 
 
 def config_dir(app_name=APP_NAME):
@@ -980,7 +980,7 @@ class BlackBox(pyglet.window.Window):
         d = self.globe_btn
         if d:
             hov = self.hover == ("globe", 0)
-            cx, cy, r = d["x"] + d["w"] / 2, d["y"] + d["h"] / 2, d["w"] / 2 - 2
+            cx, cy, r = d["x"] + d["w"] / 2, d["y"] + d["h"] / 2, d["w"] / 2 - 1
             objs.append(shapes.Circle(cx, cy, r, segments=32, batch=b, group=self.g_fg,
                                       color=(70, 120, 200) if hov else (50, 90, 160)))
             line = (225, 235, 250) if hov else (170, 190, 220)
