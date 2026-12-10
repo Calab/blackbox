@@ -83,28 +83,34 @@ jobs:
           esac
           ls -l out
 
-      - uses: actions/upload-artifact@v6
-        with:
-          name: csd-blackbox-${{ matrix.label }}   # includes the app name so downloads from several apps do not clash
-          # On Linux the .deb and .rpm get their own artifacts below
-          path: |
-            out/*
-            !out/*.deb
-            !out/*.rpm
-
-      - name: Upload the .deb (Linux only)
+      # Each file is uploaded on its own, unzipped (archive: false); the artifact is
+      # named after the file, which already includes the app name and version.
+      - name: Upload the Linux binary
         if: runner.os == 'Linux'
-        uses: actions/upload-artifact@v6
-        with:
-          name: csd-blackbox-deb
-          path: out/*.deb
-
-      - name: Upload the .rpm (Linux only)
+        uses: actions/upload-artifact@v7
+        with: { path: "out/csd-blackbox-*-linux-x86_64", archive: false }
+      - name: Upload the .deb
         if: runner.os == 'Linux'
-        uses: actions/upload-artifact@v6
-        with:
-          name: csd-blackbox-rpm
-          path: out/*.rpm
+        uses: actions/upload-artifact@v7
+        with: { path: "out/*.deb", archive: false }
+      - name: Upload the .rpm
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v7
+        with: { path: "out/*.rpm", archive: false }
+
+      - name: Upload the portable Windows .exe
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v7
+        with: { path: "out/csd-blackbox-*-windows-x86_64.exe", archive: false }
+      - name: Upload the Windows installer
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v7
+        with: { path: "out/*-setup.exe", archive: false }
+
+      - name: Upload the macOS disk image
+        if: runner.os == 'macOS'
+        uses: actions/upload-artifact@v7
+        with: { path: "out/*.dmg", archive: false }
 
   release:
     name: Create draft release
