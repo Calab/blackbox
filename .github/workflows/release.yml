@@ -50,11 +50,6 @@ jobs:
       - name: Build with PyInstaller
         run: python -m PyInstaller --clean --noconfirm packaging/pyinstaller/csd-blackbox.spec
 
-      - name: Build the snap (Linux only)
-        if: runner.os == 'Linux'
-        id: snap
-        uses: snapcore/action-build@v1   # packs snap/snapcraft.yaml around dist/
-
       - name: Package the result
         run: |
           VERSION="$(python packaging/version.py)"
@@ -67,7 +62,6 @@ jobs:
               sudo apt-get install -y --no-install-recommends rpm   # provides rpmbuild
               bash packaging/linux/rpm/build-rpm.sh
               cp packaging/linux/rpm/build/RPMS/*/*.rpm out/
-              cp "${{ steps.snap.outputs.snap }}" out/
               ;;
             Windows)
               cp dist/csd-blackbox.exe "out/csd-blackbox-$VERSION-${{ matrix.label }}.exe"
@@ -92,7 +86,25 @@ jobs:
       - uses: actions/upload-artifact@v6
         with:
           name: csd-blackbox-${{ matrix.label }}   # includes the app name so downloads from several apps do not clash
-          path: out/*
+          # On Linux the .deb and .rpm get their own artifacts below
+          path: |
+            out/*
+            !out/*.deb
+            !out/*.rpm
+
+      - name: Upload the .deb (Linux only)
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v6
+        with:
+          name: csd-blackbox-deb
+          path: out/*.deb
+
+      - name: Upload the .rpm (Linux only)
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v6
+        with:
+          name: csd-blackbox-rpm
+          path: out/*.rpm
 
   release:
     name: Create draft release
