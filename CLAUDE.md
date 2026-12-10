@@ -21,6 +21,7 @@ packaging or the workflow in one, check the other two.
 - Each release needs a new `<release>` entry at the TOP of `<releases>` in `packaging/linux/ca.csd.blackbox.metainfo.xml`.
 - Push the branch before the tag. `git push` does not push tags.
 - Linux packages: `.deb` and `.rpm`. The globe button opens the GitHub Releases page.
+- The workflow renames the `.deb` and `.rpm` to `csd-blackbox-<ver>-linux-x86_64.*` in all three apps; the README install lines depend on this.
 - Builds are unsigned. Do not push, tag or publish without being asked.
 - Workflow actions must run on Node 24 (checkout v6, setup-python v6, upload-artifact v6, download-artifact v7).
 - Test workflow changes with `gh workflow run release.yml --ref main` before tagging. macOS arm64 runners sometimes never start; re-run.
@@ -34,6 +35,5 @@ Fedora and openSUSE) and `_build_id_links none` on purpose (every PyInstaller bi
 
 ## Known differences from the sibling apps
 
-- klondike renames its `.deb` and `.rpm` to `csd-klondike-<ver>-linux-x86_64.*` in the workflow; blackbox and blackjack keep the native names.
 - Only blackbox uploads the `.deb` and `.rpm` as separate artifacts; the others bundle them in the Linux artifact.
 - The workflows install `rpm` slightly differently (blackbox inline, the others as a step; only blackjack runs `apt-get update`).

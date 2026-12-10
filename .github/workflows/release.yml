@@ -58,10 +58,10 @@ jobs:
             Linux)
               cp dist/csd-blackbox "out/csd-blackbox-$VERSION-${{ matrix.label }}"
               bash packaging/linux/deb/build-deb.sh
-              cp packaging/linux/deb/build/*.deb out/
+              cp packaging/linux/deb/build/*.deb "out/csd-blackbox-$VERSION-${{ matrix.label }}.deb"
               sudo apt-get install -y --no-install-recommends rpm   # provides rpmbuild
               bash packaging/linux/rpm/build-rpm.sh
-              cp packaging/linux/rpm/build/*.rpm out/
+              cp packaging/linux/rpm/build/*.rpm "out/csd-blackbox-$VERSION-${{ matrix.label }}.rpm"
               ;;
             Windows)
               cp dist/csd-blackbox.exe "out/csd-blackbox-$VERSION-${{ matrix.label }}.exe"

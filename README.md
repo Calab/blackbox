@@ -14,7 +14,7 @@ The downloads are not yet code-signed, so Windows SmartScreen may say "Windows p
 CSD Black Box to Applications. The app is not yet signed or notarized, so the first time, right-click (or Control-click) the app
 and choose Open, then confirm. You may need to do this from Applications rather than from inside the disk image.
 
-**Linux:** install the `.deb` with `sudo apt install ./csd-blackbox_<version>_amd64.deb`, or on Fedora/openSUSE the `.rpm` with `sudo dnf install ./csd-blackbox-<version>-1.x86_64.rpm`.
+**Linux:** install the `.deb` with `sudo apt install ./csd-blackbox-<version>-linux-x86_64.deb`, or on Fedora/openSUSE the `.rpm` with `sudo dnf install ./csd-blackbox-<version>-linux-x86_64.rpm`.
 There is also a single-file `csd-blackbox-<version>-linux-x86_64`
 binary: make it executable with `chmod +x` and run it.
 
