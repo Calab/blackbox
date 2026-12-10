@@ -40,6 +40,9 @@ __pycache__/
 !packaging/linux/deb/control
 !packaging/linux/deb/copyright
 !packaging/linux/deb/build-deb.sh
+!packaging/linux/rpm/
+!packaging/linux/rpm/csd-blackbox.spec
+!packaging/linux/rpm/build-rpm.sh
 
 # 6. Windows & macOS icons
 !packaging/windows/
