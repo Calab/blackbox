@@ -29,8 +29,7 @@ Controls
   Sound button or M ....... switch all sound on or off
   Reset Best button ....... clear the best time shown for this size / number of spheres
                             (click twice within 3 seconds to confirm)
-  Globe button (bottom left) ... open the GitHub releases page (the Snap Store page when
-                            installed from the Snap Store)
+  Globe button (bottom left) ... open the GitHub releases page
   (changing the size or the number of spheres starts a new game)
 
 Lower times are better. A wrong submission adds a 30 second penalty.
@@ -81,7 +80,6 @@ ANIM_TOTAL = ANIM_IN + ANIM_HIDE + ANIM_OUT
 EFFECT_TIME = 0.4           # length of the pop effect when a result lands
 APP_NAME = "csd-blackbox"
 RELEASES_URL = "https://github.com/Calab/blackbox/releases"
-SNAP_STORE_URL = "https://snapcraft.io/csd-blackbox"
 GLOBE_SIZE = 28             # size of the globe button (bottom left)
 
 
@@ -120,13 +118,6 @@ PAIR_COLORS = [
     (255, 130, 170), (90, 220, 200), (240, 230, 110), (170, 190, 255),
     (255, 190, 140), (150, 255, 180), (220, 170, 220), (180, 220, 90),
 ]
-
-
-def from_snap_store():
-    """True when running as a snap installed from the Snap Store, which updates itself.
-    Store revisions are plain numbers; a local --dangerous install gets one like "x1"."""
-    return (os.environ.get("SNAP_NAME") == APP_NAME
-            and os.environ.get("SNAP_REVISION", "").isdigit())
 
 
 def fmt_time(t):
@@ -230,7 +221,6 @@ class BlackBox(pyglet.window.Window):
             width, height = min(width, usable[0]), min(height, usable[1])
         super().__init__(max(MIN_W, width), max(MIN_H, height), "Black Box", resizable=True)
         self.set_minimum_size(MIN_W, MIN_H)
-        self.store_install = from_snap_store()
         self.g_bg = pyglet.graphics.Group(order=0)
         self.g_hl = pyglet.graphics.Group(order=1)      # cell highlights
         self.g_path = pyglet.graphics.Group(order=2)    # hover path preview
@@ -397,7 +387,7 @@ class BlackBox(pyglet.window.Window):
             x0 += DD_TITLE_W + DD_BOX_W + SETTINGS_GAP
         self.sound_btn = {"x": x0, "y": self.settings_y - 14, "w": SOUND_W, "h": 28}
         self.reset_btn = {"x": x0 + SOUND_W + 10, "y": self.settings_y - 14, "w": RESET_W, "h": 28}
-        # globe button: the Snap Store page for a Store snap, the GitHub releases page otherwise
+        # globe button: opens the GitHub releases page
         self.globe_btn = {"x": 10, "y": 8, "w": GLOBE_SIZE, "h": GLOBE_SIZE}
 
         # the board: as large as fits, centred between header and footer
@@ -806,7 +796,7 @@ class BlackBox(pyglet.window.Window):
         if h[0] == "globe":
             if button == mouse.LEFT:
                 try:
-                    webbrowser.open(SNAP_STORE_URL if self.store_install else RELEASES_URL)
+                    webbrowser.open(RELEASES_URL)
                 except Exception:
                     pass
             return
@@ -999,7 +989,7 @@ class BlackBox(pyglet.window.Window):
                 half = r * math.sqrt(1 - k * k)
                 poly([(cx - half, cy + r * k), (cx + half, cy + r * k)])
             if hov:
-                tip = "Snap Store page" if self.store_install else "GitHub released versions"
+                tip = "GitHub released versions"
                 lab = pyglet.text.Label(tip, x=d["x"] + 6, y=d["y"] + d["h"] + 48,
                                         anchor_x="left", anchor_y="center", font_size=11,
                                         color=(255, 255, 255, 255), batch=b, group=self.g_pop_text)
